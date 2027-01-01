@@ -1,8 +1,15 @@
-# Flamerite Home Assistant integration
+# Flamerite Fireplace – Smart eControl (Radia Flame 3D)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Unofficial HomeAssistant integration for controlling [Flamerite](https://flameritefires.com) fireplaces.
+**Which app controls your fireplace?** Check the app name or the control option on your order confirmation. Flamerite sold some fires with a choice of controls, so the fireplace name alone can be misleading.
+
+| App and flame effect | Home Assistant integration |
+| --- | --- |
+| Smart eControl · Radia Flame 3D | This community beta, tested with the ARCTECH FOTH controller |
+| Fire eControl · Nitra Flame | [Original Flamerite integration by Achilleas Anagnostopoulos](https://github.com/achilleasa/flamerite_ha) |
+
+See the [Flamerite catalogue](https://gemmy.sk/download/Flamerite_Fires_katalog_2024.pdf#page=14) and [manufacturer’s app guides](https://flameritefires.com/product-documents/).
 
 ## ARCTECH community fork
 
@@ -12,38 +19,32 @@ Philkav added ARCTECH discovery and controls. This independent beta bundles the
 [Bluetooth source](custom_components/flamerite/_bt/SOURCE.md) inside the integration.
 Home Assistant provides the Bluetooth dependencies. No Core patch is required by this build.
 
-## Supported devices
+## Tested hardware and controls
 
-NITRAFlame and ARCTECH. Features depend on the fireplace profile.
+The tested fireplace reports **ARCTECH FOTH** over Bluetooth (letter O), hardware
+`B100201`, firmware `V1.3.01`. FOTH identifies the controller. Compatibility with
+other Radia Flame 3D controllers is unconfirmed.
 
-## Supported features
+- Power, low/high heat, thermostat and two brightness controls are available.
+- Colour selectors may appear even though Smart eControl hides colour controls. Colour changes are unconfirmed on FOTH.
+- Flicker and weekly timers are not available in this beta.
+- Beta 2 includes a [status reporting fix](https://github.com/philkav/flamerite_bt/issues/1) awaiting a physical reconnect test.
 
-The following features are supported:
-
-- Turn on/off.
-- Select color for flame / fuel.
-- Adjust brighness for flame / fuel.
-- Adjust thermostat.
-- Adjust heat mode (off, on) and fan mode (off, low, high).
-
-**NOTE**: Turning on either the heat or the fan while the fireplace is _off_ will turn it _on_.
-
-Programmable timers are **not** yet supported.
-
-![Example device](docs/device_view.jpg)
+**Heating warning**. Selecting heat or a fan speed can turn the fireplace on.
 
 ## Installation
 
 ### Marketplace on Home Assistant 2026.11 and later
 
-Once a release containing this build is published, open Settings → Marketplace →
+Open Settings → Marketplace →
 Add from link and enter `https://github.com/philkav/flamerite_ha`.
-Choose the integration and check the version before installing. Restart Home Assistant.
+Enable pre-releases to see beta versions. Check the version before installing. Restart Home Assistant.
 
 This fork shares the original `flamerite` domain. Back up your configuration and
 the existing component first. Only one repository should manage this directory.
-Keep existing device entries and verify them after restarting. Avoid running any
-old Core patch scripts with this build.
+If switching from the original repository, record your entity IDs and back up first.
+Marketplace may require removing the configured fireplace before uninstalling the
+original integration. After pairing again, check your automations and entity IDs.
 
 ### Manual Installation
 
@@ -57,12 +58,9 @@ old Core patch scripts with this build.
 
 ## Adding supported devices to Home Assistant
 
-Once the integration is installed, Home Assistant should be able to automatically detect compatible devices based on
-bluetooth advertisment data and prompt you to configure them.
+Disconnect the Smart eControl app first. Home Assistant can discover the fire
+over Bluetooth. Press the physical pairing button if prompted.
 
-The last step of the configuration flow requires manual pairing of the fireplace to the Home Assistant bluetooth device
-that detected it. To complete the pairing process, you need to press the physical link button at the device control panel.
-
-**NOTE**: the integration maintains a persistent bluetooth connection to each fireplace device. While connected, you will not
-be able to control the device via the eControl application. Control via the RF remote works as expected and any changes made
-via the RF remote will be reflected within Home Assistant.
+Home Assistant maintains a persistent Bluetooth connection. The [Smart eControl
+guide](https://flameritefires.com/wp-content/uploads/2025/09/Flamerite-Fires-Smart-eControl-User-Guide-v8-1-1.pdf#page=4)
+explains the single-connection limit. Disconnect Home Assistant before using the app again.
