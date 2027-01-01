@@ -21,9 +21,13 @@ Home Assistant provides the Bluetooth dependencies. No Core patch is required by
 
 ## Tested hardware and controls
 
-The tested fireplace reports **ARCTECH FOTH** over Bluetooth (letter O), hardware
-`B100201`, firmware `V1.3.01`. FOTH identifies the controller. Compatibility with
-other Radia Flame 3D controllers is unconfirmed.
+| Tested fireplace | Control app | Bluetooth controller | Hardware | Firmware |
+| --- | --- | --- | --- | --- |
+| Flamerite OmniGlide 900 | Smart eControl | ARCTECH FOTH (letter O) | `B100201` | `V1.3.01` |
+
+We identified this unit by its black fascia and **105 × 56 cm** outer dimensions
+(width × height), matching the [2018–19 Flamerite catalogue](https://focusfireplacesyork.co.uk/wp-content/uploads/2019/06/Flamerite-2018-19-web.pdf#page=6).
+Check the control app too. Other controller variants remain unverified.
 
 - Power, low/high heat, thermostat and two brightness controls are available.
 - Colour selectors may appear even though Smart eControl hides colour controls. Colour changes are unconfirmed on FOTH.
