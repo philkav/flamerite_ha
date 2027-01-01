@@ -81,6 +81,14 @@ class FlameriteSwitchEntity(FlameriteEntity, SwitchEntity):  # type: ignore
 class FlameriteFlickerSwitch(FlameriteEntity, SwitchEntity):
     """Show the last requested effect while the fireplace stays on."""
 
+    def __init__(
+        self,
+        coordinator: FlameriteDataUpdateCoordinator,
+        description: SwitchEntityDescription,
+    ) -> None:
+        super().__init__(coordinator, description)
+        self.entity_description = description
+
     _attr_assumed_state = True
     _attr_is_on = None
 
