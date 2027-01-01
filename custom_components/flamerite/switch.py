@@ -12,7 +12,7 @@ from homeassistant.components.switch import (
     SwitchEntity,
     SwitchEntityDescription,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import (  # noqa: RUF100
     AddConfigEntryEntitiesCallback,
 )
@@ -78,6 +78,33 @@ class FlameriteSwitchEntity(FlameriteEntity, SwitchEntity):  # type: ignore
         self.async_write_ha_state()
 
 
+class FlameriteFlickerSwitch(FlameriteEntity, SwitchEntity):
+    """Show the last requested effect while the fireplace stays on."""
+
+    _attr_assumed_state = True
+    _attr_is_on = None
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.device.is_powered_on
+
+    async def async_turn_on(self, **kwargs):
+        await self.device.set_flicker(True)
+        self._attr_is_on = True
+        self.async_write_ha_state()
+
+    async def async_turn_off(self, **kwargs):
+        await self.device.set_flicker(False)
+        self._attr_is_on = False
+        self.async_write_ha_state()
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        if not self.device.is_connected or not self.device.is_powered_on:
+            self._attr_is_on = None
+        super()._handle_coordinator_update()
+
+
 SWITCH_DESCRS = [
     FlameriteSwitchEntityDescription(
         key="power_state",
@@ -103,4 +130,12 @@ async def async_setup_entry(
         FlameriteSwitchEntity(coordinator, description)
         for description in SWITCH_DESCRS
     ]
+    if coordinator.data.supports_flicker:
+        description = SwitchEntityDescription(
+            key="flicker",
+            translation_key="flicker",
+            icon="mdi:fire",
+            entity_registry_enabled_default=False,
+        )
+        async_add_entities([FlameriteFlickerSwitch(coordinator, description)])
     async_add_entities(entities)

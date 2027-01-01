@@ -306,6 +306,25 @@ class Device:
             await self._send_cmd(profile.power_toggle)
 
     @property
+    def supports_flicker(self) -> bool:
+        """Return whether both flicker commands are known."""
+        profile = self._command_profile
+        return (
+            profile.flicker_on is not None and profile.flicker_off is not None
+        )
+
+    async def set_flicker(self, enabled: bool) -> None:
+        """Change only the flicker effect on an already running fire."""
+        async with self._state_lock:
+            profile = self._command_profile
+            command = profile.flicker_on if enabled else profile.flicker_off
+            if command is None:
+                raise NotImplementedError("Flicker is unavailable")
+            if not self.is_connected or not self.is_powered_on:
+                raise RuntimeError("The fireplace must be connected and on")
+            await self._send_cmd(command)
+
+    @property
     def heat_mode(self) -> HeatMode:
         """Return the current heat mode."""
         return self._state.heat_mode

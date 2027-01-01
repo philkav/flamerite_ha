@@ -31,8 +31,8 @@ Check the control app too. Other controller variants remain unverified.
 
 - Power, low/high heat, thermostat and two brightness controls are available.
 - Colour selectors may appear even though Smart eControl hides colour controls. Colour changes are unconfirmed on FOTH.
-- Flicker and weekly timers are not available in this beta.
-- Beta 2 includes a [status reporting fix](https://github.com/philkav/flamerite_bt/issues/1) awaiting a physical reconnect test.
+- Beta 3 adds experimental flicker control, disabled by default. It shows the last requested setting. Weekly timers are unavailable.
+- The [status fix](https://github.com/philkav/flamerite_bt/issues/1) was tested with flames on and heating off.
 
 **Heating warning**. Selecting heat or a fan speed can turn the fireplace on.
 

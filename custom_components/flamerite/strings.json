@@ -25,6 +25,9 @@
   },
   "entity": {
     "switch": {
+      "flicker": {
+        "name": "Flicker"
+      },
       "power_state": {
         "name": "Power"
       }
