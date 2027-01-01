@@ -66,7 +66,10 @@ class FlameriteClimateEntity(FlameriteEntity, ClimateEntity):  # type: ignore
             HVACMode.OFF,
         ]
         self._attr_fan_modes = [FAN_OFF, FAN_LOW, FAN_HIGH]
-        self._attr_temperature_unit = UnitOfTemperature.CELSIUS
+        if hasattr(ClimateEntity, "native_temperature_unit"):
+            self._attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+        else:
+            self._attr_temperature_unit = UnitOfTemperature.CELSIUS
         self._attr_min_temp = THERMOSTAT_MIN
         self._attr_max_temp = THERMOSTAT_MAX
         self._attr_target_temperature_step = 1.0
@@ -101,9 +104,12 @@ class FlameriteClimateEntity(FlameriteEntity, ClimateEntity):  # type: ignore
         await self.coordinator.async_request_refresh()
 
     @property
-    def target_temperature(self) -> float | None:  # type: ignore
+    def native_target_temperature(self) -> float | None:  # type: ignore
         """Return the thermostat setting."""
         return self.entity_description.get_thermostat_fn(self.device)
+
+    if not hasattr(ClimateEntity, "native_target_temperature"):
+        target_temperature = native_target_temperature
 
     async def async_set_temperature(self, **kwargs):
         """Set the thermostat setting."""
