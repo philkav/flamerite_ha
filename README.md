@@ -33,6 +33,7 @@ Check the control app too. Other controller variants remain unverified.
 - Colour selectors may appear even though Smart eControl hides colour controls. Colour changes are unconfirmed on FOTH.
 - Beta 3 adds experimental flicker control, disabled by default. It shows the last requested setting. Weekly timers are unavailable.
 - The [status fix](https://github.com/philkav/flamerite_bt/issues/1) was tested with flames on and heating off.
+- On ARCTECH FOTH, Flame 1 was previously called Fuel and Flame 2 was called Flame. Existing entity IDs stay the same.
 
 **Heating warning**. Selecting heat or a fan speed can turn the fireplace on.
 

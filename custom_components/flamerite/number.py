@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Coroutine
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from homeassistant.components.number import (
@@ -89,8 +89,17 @@ async def async_setup_entry(
     """Set up the Number platform."""
 
     coordinator = config_entry.runtime_data
+    descriptions = Number_DESCRS
+    device = coordinator.data
+    if device.manufacturer == "ARCTECH" and device.model_number == "FOTH":
+        # Smart eControl numbers these channels in reverse command order.
+        labels = {"fuel_brightness": "flame_1", "flame_brightness": "flame_2"}
+        descriptions = [
+            replace(item, translation_key=labels.get(item.key, item.translation_key))
+            for item in Number_DESCRS
+        ]
     entities = [
         FlameriteNumberEntity(coordinator, description)
-        for description in Number_DESCRS
+        for description in descriptions
     ]
     async_add_entities(entities)

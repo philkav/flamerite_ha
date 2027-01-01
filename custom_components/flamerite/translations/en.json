@@ -46,6 +46,12 @@
       }
     },
     "number": {
+      "flame_1": {
+        "name": "Flame 1"
+      },
+      "flame_2": {
+        "name": "Flame 2"
+      },
       "flame_brightness": {
         "name": "Flame"
       },
