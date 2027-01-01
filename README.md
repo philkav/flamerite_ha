@@ -4,12 +4,17 @@
 
 Unofficial HomeAssistant integration for controlling [Flamerite](https://flameritefires.com) fireplaces.
 
+## ARCTECH community fork
+
+Based on [Achilleas Anagnostopoulos’s integration](https://github.com/achilleasa/flamerite_ha)
+and [Bluetooth library](https://github.com/achilleasa/flamerite_bt), both MIT licensed.
+Philkav added ARCTECH discovery and controls. This independent beta bundles the
+[Bluetooth source](custom_components/flamerite/_bt/SOURCE.md) inside the integration.
+Home Assistant provides the Bluetooth dependencies. No Core patch is required by this build.
+
 ## Supported devices
 
-The integration currently only supports the `NITRAFlame` class of devices.
-
-However, other Flamerite devices that use the eControl app should also be able to work with this integration. Please
-open an issue if you have such a device and you wish to help enable support for it.
+NITRAFlame and ARCTECH. Features depend on the fireplace profile.
 
 ## Supported features
 
@@ -29,16 +34,16 @@ Programmable timers are **not** yet supported.
 
 ## Installation
 
-### HACS installation
+### Marketplace on Home Assistant 2026.11 and later
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=achilleasa&repository=flamerite_ha&category=integration)
+Once a release containing this build is published, open Settings → Marketplace →
+Add from link and enter `https://github.com/philkav/flamerite_ha`.
+Choose the integration and check the version before installing. Restart Home Assistant.
 
-This is the recommended way to install.
-
-1. Search for `flamerite` in [HACS](https://hacs.xyz/).
-2. Install.
-3. Restart Home Assistant.
-4. In the HA UI, click Settings in the left nav bar, then click "Devices & Services". By default you should be viewing the Integrations tab. Click "+ Add Integration" button at bottom right and then search for `flamerite`.
+This fork shares the original `flamerite` domain. Back up your configuration and
+the existing component first. Only one repository should manage this directory.
+Keep existing device entries and verify them after restarting. Avoid running any
+old Core patch scripts with this build.
 
 ### Manual Installation
 

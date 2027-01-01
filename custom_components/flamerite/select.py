@@ -6,8 +6,6 @@ from collections.abc import Callable, Coroutine
 from dataclasses import dataclass
 from typing import Any
 
-from flamerite_bt.const import Color
-from flamerite_bt.device import Device
 from homeassistant.components.select import (
     SelectEntity,
     SelectEntityDescription,
@@ -17,6 +15,8 @@ from homeassistant.helpers.entity_platform import (  # noqa: RUF100
     AddConfigEntryEntitiesCallback,
 )
 
+from ._bt.const import Color
+from ._bt.device import Device
 from .coordinator import FlameriteConfigEntry, FlameriteDataUpdateCoordinator
 from .entity import FlameriteEntity
 

@@ -3,11 +3,11 @@
 import logging
 from datetime import timedelta
 
-from flamerite_bt.device import Device
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
+from ._bt.device import Device
 from .const import DEFAULT_NAME, UPDATE_INTERVAL_MS
 
 _LOGGER = logging.getLogger(__name__)

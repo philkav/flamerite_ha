@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from flamerite_bt.device import Device
 from homeassistant.components import bluetooth
 from homeassistant.const import CONF_ADDRESS
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 
+from ._bt.device import Device
 from .const import PLATFORMS
 from .coordinator import FlameriteConfigEntry, FlameriteDataUpdateCoordinator
 
