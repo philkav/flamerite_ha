@@ -35,7 +35,7 @@ Check the control app too. Other controller variants remain unverified.
 - The [status fix](https://github.com/philkav/flamerite_bt/issues/1) was tested with flames on and heating off.
 - On ARCTECH FOTH, Flame 1 was previously called Fuel and Flame 2 was called Flame. Existing entity IDs stay the same.
 
-**Heating warning**. Selecting heat or a fan speed can turn the fireplace on.
+**Heating warning**. Selecting heat or a fan speed can turn the fireplace on. Raising the target temperature can start heating even when Home Assistant shows Off. Keep the OmniGlide glass tilted open for heating.
 
 ## Installation
 

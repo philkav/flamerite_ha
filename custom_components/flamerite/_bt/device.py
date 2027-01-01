@@ -372,8 +372,9 @@ class Device:
         """Set heat mode using explicit heat on/off and level toggle commands."""
         old_value = self._state.heat_mode
 
-        # Only send commands if the heat mode has changed.
-        if old_value == mode:
+        # No heat output can also mean the thermostat is idle. Honour an
+        # explicit heat-off request while the fireplace is powered on.
+        if old_value == mode and (mode != HeatMode.OFF or not self.is_powered_on):
             return
 
         profile = self._command_profile
